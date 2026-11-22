@@ -1597,9 +1597,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eefdca20e7dc25140a0a14cd8390be95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMover
-  walkSpeed: 7
-  runSpeed: 11
-  jumpForce: 10
+  walkSpeed: 3
+  runSpeed: 6
+  jumpForce: 5
   groundCheckDistance: 1.1
 --- !u!1001 &59209816
 PrefabInstance:
@@ -4886,7 +4886,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MouseLook
   playerBody: {fileID: 58579357}
-  mouseSensitivity: 15
+  mouseSensitivity: 2
 --- !u!1001 &332496324
 PrefabInstance:
   m_ObjectHideFlags: 0
