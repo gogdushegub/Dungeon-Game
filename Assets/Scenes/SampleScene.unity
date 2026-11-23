@@ -12758,6 +12758,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1914953668}
     m_Modifications:
+    - target: {fileID: 2670444812010351901, guid: e570825046871bf478d7aef86e171132, type: 3}
+      propertyPath: m_Radius
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 6622470933727717206, guid: e570825046871bf478d7aef86e171132, type: 3}
       propertyPath: m_Name
       value: Enemy_Mushroom.
@@ -26297,6 +26301,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1914953668}
     m_Modifications:
+    - target: {fileID: 2670444812010351901, guid: e570825046871bf478d7aef86e171132, type: 3}
+      propertyPath: m_Radius
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 6622470933727717206, guid: e570825046871bf478d7aef86e171132, type: 3}
       propertyPath: m_Name
       value: Enemy_Mushroom. (3)
