@@ -120,6 +120,8 @@ public class EnemyAI : MonoBehaviour
         health -= amount;
         lastSeenTime = Time.time; // being hit alerts it
 
+        Debug.Log($"[{gameObject.name}] Took Damage: {amount}. HP left: {health}/{maxHealth}");
+
         if (health > 0) { anim.SetTrigger("Hit"); return; }
         Die();
     }

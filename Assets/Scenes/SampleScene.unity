@@ -1379,6 +1379,7 @@ GameObject:
   - component: {fileID: 58579361}
   - component: {fileID: 58579365}
   - component: {fileID: 58579364}
+  - component: {fileID: 58579366}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1582,6 +1583,54 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: c14e7efe-e09a-4f03-86a4-e284a66f202a
     m_ActionName: 'Player Controller/Run[/Keyboard/shift]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 260361623}
+        m_TargetAssemblyTypeName: WeaponController, Assembly-CSharp
+        m_MethodName: OnAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 5be1a059-314d-4817-a236-95dbaa43018f
+    m_ActionName: 'Player Controller/Attack[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 58579366}
+        m_TargetAssemblyTypeName: PlayerInventory, Assembly-CSharp
+        m_MethodName: OnInteract
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: c9fec781-7b76-408b-bb6e-b664c03f81a4
+    m_ActionName: 'Player Controller/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 260361623}
+        m_TargetAssemblyTypeName: WeaponController, Assembly-CSharp
+        m_MethodName: OnSwitchWeapon
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: f1b1970b-01d3-40e0-9ac3-e65bff1ab3ef
+    m_ActionName: 'Player Controller/Switch Weapon[/Keyboard/q]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player Controller
@@ -1631,6 +1680,21 @@ MonoBehaviour:
   gameUI: {fileID: 676666653}
   damageSound: {fileID: 0}
   deathSound: {fileID: 0}
+--- !u!114 &58579366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 58579356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64aa332848181eb448dad97b76c0ac0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInventory
+  hudDocument: {fileID: 0}
+  weaponController: {fileID: 260361623}
+  playerHealth: {fileID: 58579365}
 --- !u!1001 &59209816
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2953,7 +3017,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.458, z: 0.238}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 260361622}
   m_Father: {fileID: 58579357}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &170336043
@@ -4125,6 +4190,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4291497213083588, guid: 0a56a9fe4fc76fb45a55f77f37c20be6, type: 3}
   m_PrefabInstance: {fileID: 257048869}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &260361621
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 260361622}
+  - component: {fileID: 260361623}
+  m_Layer: 0
+  m_Name: WeaponHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &260361622
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260361621}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.287, y: -0.273, z: 0.491}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 398135056}
+  m_Father: {fileID: 165852141}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &260361623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260361621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b3a7f093439fe4d8b5fcfe6507e928, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponController
+  meleeWeaponObject: {fileID: 398135057}
+  meleeAnimator: {fileID: 398135058}
+  pistolWeaponObject: {fileID: 0}
+  cameraTransform: {fileID: 165852141}
+  meleeDamage: 25
+  meleeRange: 3
+  meleeCooldown: 0.5
+  pistolDamage: 50
+  pistolRange: 30
+  pistolCooldown: 0.35
+  hudDocument: {fileID: 0}
 --- !u!1001 &277429015
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6320,6 +6441,98 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4034052364030494, guid: 7adea88153935f849bcdd9885657d094, type: 3}
   m_PrefabInstance: {fileID: 390923971}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &398135055
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 260361622}
+    m_Modifications:
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8988954743380486011, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      propertyPath: m_Name
+      value: MeleeWeapon
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8988954743380486011, guid: 596d525300933f646925e7dad47ff779, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 398135058}
+  m_SourcePrefab: {fileID: 100100000, guid: 596d525300933f646925e7dad47ff779, type: 3}
+--- !u!4 &398135056 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8643812973392035265, guid: 596d525300933f646925e7dad47ff779, type: 3}
+  m_PrefabInstance: {fileID: 398135055}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &398135057 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8988954743380486011, guid: 596d525300933f646925e7dad47ff779, type: 3}
+  m_PrefabInstance: {fileID: 398135055}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &398135058
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398135057}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f616496e46db1e2409b9cd8161ed723c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &405241821
 PrefabInstance:
   m_ObjectHideFlags: 0
