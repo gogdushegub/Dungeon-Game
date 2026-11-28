@@ -4238,9 +4238,9 @@ MonoBehaviour:
   meleeWeaponObject: {fileID: 398135057}
   meleeAnimator: {fileID: 398135058}
   pistolWeaponObject: {fileID: 0}
-  cameraTransform: {fileID: 165852141}
-  meleeDamage: 25
-  meleeRange: 3
+  cameraTransform: {fileID: 330585546}
+  meleeDamage: 10
+  meleeRange: 3.5
   meleeCooldown: 0.5
   pistolDamage: 50
   pistolRange: 30
