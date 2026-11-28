@@ -725,6 +725,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 480368, guid: e166b43dd3382244286b117c921f2045, type: 3}
   m_PrefabInstance: {fileID: 19937637}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &21521403 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6632385919516999172, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+  m_PrefabInstance: {fileID: 1468713680}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &26819616
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16468,6 +16473,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e570825046871bf478d7aef86e171132, type: 3}
+--- !u!1 &822894545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 822894546}
+  - component: {fileID: 822894548}
+  - component: {fileID: 822894547}
+  m_Layer: 0
+  m_Name: Damage Zone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &822894546
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822894545}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.000000014901161, z: -0.18234019, w: 0.9832356}
+  m_LocalPosition: {x: -0.1025, y: -0.1484, z: 0.487}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 21521403}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -21.012}
+--- !u!114 &822894547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822894545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 850a6800350bc84429b0020f91743059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GasZone
+  damagePerTick: 1
+  tickInterval: 0.7
+--- !u!65 &822894548
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822894545}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16356702, y: 0.13339768, z: 0.081851184}
+  m_Center: {x: 0.05063209, y: 0.13603428, z: -0.45907456}
 --- !u!1001 &825955435
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16797,6 +16870,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 929704771}
     m_Modifications:
+    - target: {fileID: 2791556471776220400, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+      propertyPath: tickInterval
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2791556471776220400, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+      propertyPath: damagePerTick
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8265389676063951729, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
       propertyPath: m_LocalScale.x
       value: 44.32553
@@ -18920,6 +19001,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4034052364030494, guid: 7adea88153935f849bcdd9885657d094, type: 3}
   m_PrefabInstance: {fileID: 952595780}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &956804945 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6632385919516999172, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+  m_PrefabInstance: {fileID: 1885498584}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &956859948
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20832,6 +20918,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4034052364030494, guid: 7adea88153935f849bcdd9885657d094, type: 3}
   m_PrefabInstance: {fileID: 1091824233}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1101412558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1101412559}
+  - component: {fileID: 1101412561}
+  - component: {fileID: 1101412560}
+  m_Layer: 0
+  m_Name: 'Damage Zone '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1101412559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101412558}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0.5028}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 956804945}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1101412560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101412558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 850a6800350bc84429b0020f91743059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GasZone
+  damagePerTick: 1
+  tickInterval: 0.7
+--- !u!65 &1101412561
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101412558}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.06725988, y: 0.042130455, z: 0.04270886}
+  m_Center: {x: -0.00087536895, y: -0.002255637, z: -0.47865656}
 --- !u!1001 &1106302557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27641,7 +27795,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6632385919516999172, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 822894546}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
 --- !u!4 &1468713681 stripped
@@ -34877,6 +35034,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 929704771}
     m_Modifications:
+    - target: {fileID: 2791556471776220400, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+      propertyPath: tickInterval
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2791556471776220400, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+      propertyPath: damagePerTick
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8265389676063951729, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
       propertyPath: m_LocalScale.x
       value: 37.186882
@@ -34935,7 +35100,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6632385919516999172, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1101412559}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fcbc4a94ee8a0c341b974b766ce3ebae, type: 3}
 --- !u!4 &1885498585 stripped
