@@ -4,17 +4,21 @@ using UnityEngine.UIElements;
 
 public class WeaponController : MonoBehaviour
 {
+    public enum WeaponSlot { None, Crowbar, Pistol }
+
     [Header("Weapon Models (Children of Camera)")]
-    [SerializeField] private GameObject meleeWeaponObject;
-    [SerializeField] private Animator meleeAnimator;
-    [SerializeField] private GameObject pistolWeaponObject;
+    [SerializeField] private GameObject crowbarObject;
+    [SerializeField] private Animator crowbarAnimator;
+    [SerializeField] private GameObject pistolObject;
+    [SerializeField] private Animator pistolAnimator;
 
-    [Header("Combat Settings")]
+    [Header("Crowbar Settings")]
     [SerializeField] private Transform cameraTransform;
-    [SerializeField] private int meleeDamage = 25;
-    [SerializeField] private float meleeRange = 2.5f;
-    [SerializeField] private float meleeCooldown = 0.5f;
+    [SerializeField] private int crowbarDamage = 25;
+    [SerializeField] private float crowbarRange = 2.5f;
+    [SerializeField] private float crowbarCooldown = 0.5f;
 
+    [Header("Pistol Settings")]
     [SerializeField] private int pistolDamage = 50;
     [SerializeField] private float pistolRange = 30f;
     [SerializeField] private float pistolCooldown = 0.35f;
@@ -22,90 +26,87 @@ public class WeaponController : MonoBehaviour
     [Header("UI Toolkit (Optional)")]
     [SerializeField] private UIDocument hudDocument;
 
-    private VisualElement crosshair;
+    private bool hasCrowbar = false;
     private bool hasPistol = false;
-    private bool usingPistol = false;
+    private WeaponSlot activeSlot = WeaponSlot.None;
+
     private int currentAmmo = 0;
     private float nextAttackTime = 0f;
     private Label ammoLabel;
+    private VisualElement crosshair;
 
     private void Start()
     {
-        // На старте пистолет спрятан, в руках только меч/топор
-        if (meleeWeaponObject) meleeWeaponObject.SetActive(true);
-        if (pistolWeaponObject) pistolWeaponObject.SetActive(false);
+        // Player starts empty-handed until picking up the crowbar
+        EquipSlot(WeaponSlot.None);
 
         if (hudDocument != null)
         {
-            crosshair = hudDocument.rootVisualElement.Q<VisualElement>("crosshair");
             ammoLabel = hudDocument.rootVisualElement.Q<Label>("ammo-label");
+            crosshair = hudDocument.rootVisualElement.Q<VisualElement>("crosshair");
             UpdateAmmoUI();
         }
     }
 
     private void Update()
     {
-        if (crosshair == null || cameraTransform == null) return;
-
-        float currentRange = usingPistol ? pistolRange : meleeRange;
-        float hitRadius = usingPistol ? 0.1f : 0.35f;
-        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
-
-        bool targetInSight = Physics.SphereCast(ray, hitRadius, out RaycastHit hit, currentRange, ~0, QueryTriggerInteraction.Ignore)
-                             && hit.collider.GetComponentInParent<EnemyAI>() != null;
-
-        // Красный цвет + лёгкое увеличение, когда враг в зоне удара/выстрела
-        crosshair.style.backgroundColor = targetInSight
-            ? new StyleColor(new Color(0.85f, 0.17f, 0.17f, 1f))
-            : new StyleColor(new Color(1f, 1f, 1f, 0.6f));
-        crosshair.style.scale = targetInSight
-            ? new StyleScale(new Vector2(1.4f, 1.4f))
-            : new StyleScale(Vector2.one);
+        UpdateCrosshair();
     }
 
-    // Привязать к событию Attack в Player Input
+    // Bind to Attack action (Left Mouse Button) in Player Input
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (!context.performed || Time.time < nextAttackTime) return;
+        if (!context.performed || Time.time < nextAttackTime || activeSlot == WeaponSlot.None)
+            return;
 
-        if (usingPistol)
+        if (activeSlot == WeaponSlot.Crowbar)
         {
-            if (currentAmmo <= 0) return; // нет патронов
+            nextAttackTime = Time.time + crowbarCooldown;
+            if (crowbarAnimator != null) crowbarAnimator.SetTrigger("Attack");
+            PerformSphereCastAttack(crowbarRange, crowbarDamage, 0.35f);
+        }
+        else if (activeSlot == WeaponSlot.Pistol)
+        {
+            if (currentAmmo <= 0)
+            {
+                Debug.Log("[Weapons] Click! Out of ammo.");
+                return;
+            }
+
             nextAttackTime = Time.time + pistolCooldown;
             currentAmmo--;
             UpdateAmmoUI();
-            PerformRaycastAttack(pistolRange, pistolDamage);
-        }
-        else
-        {
-            nextAttackTime = Time.time + meleeCooldown;
-            if (meleeAnimator != null) meleeAnimator.SetTrigger("Attack");
-            PerformRaycastAttack(meleeRange, meleeDamage);
+
+            if (pistolAnimator != null) pistolAnimator.SetTrigger("Shoot");
+            PerformSphereCastAttack(pistolRange, pistolDamage, 0.1f);
+            Debug.Log($"[Weapons] Fired pistol. Remaining ammo: {currentAmmo}");
         }
     }
 
-    // Привязать к событию SwitchWeapon в Player Input
+    // Bind to SwitchWeapon action (Q or 1/2 key) in Player Input
     public void OnSwitchWeapon(InputAction.CallbackContext context)
     {
-        if (!context.performed || !hasPistol) return;
+        if (!context.performed) return;
 
-        usingPistol = !usingPistol;
-        if (meleeWeaponObject) meleeWeaponObject.SetActive(!usingPistol);
-        if (pistolWeaponObject) pistolWeaponObject.SetActive(usingPistol);
+        if (activeSlot == WeaponSlot.Crowbar && hasPistol)
+            EquipSlot(WeaponSlot.Pistol);
+        else if (activeSlot == WeaponSlot.Pistol && hasCrowbar)
+            EquipSlot(WeaponSlot.Crowbar);
+    }
+
+    private void EquipSlot(WeaponSlot slot)
+    {
+        activeSlot = slot;
+        if (crowbarObject != null) crowbarObject.SetActive(slot == WeaponSlot.Crowbar);
+        if (pistolObject != null) pistolObject.SetActive(slot == WeaponSlot.Pistol);
         UpdateAmmoUI();
     }
 
-    private void PerformRaycastAttack(float range, int damage)
+    private void PerformSphereCastAttack(float range, int damage, float hitRadius)
     {
-        // Луч строго из геометрического центра экрана
-        Camera cam = cameraTransform.GetComponent<Camera>();
-        Ray ray = cam != null
-            ? cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f))
-            : new Ray(cameraTransform.position, cameraTransform.forward);
+        if (cameraTransform == null) return;
 
-        // Для меча радиус 0.35м (широкий взмах), для пистолета 0.1м (точная пуля)
-        float hitRadius = usingPistol ? 0.1f : 0.35f;
-
+        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         if (Physics.SphereCast(ray, hitRadius, out RaycastHit hit, range, ~0, QueryTriggerInteraction.Ignore))
         {
             EnemyAI enemy = hit.collider.GetComponentInParent<EnemyAI>();
@@ -116,23 +117,55 @@ public class WeaponController : MonoBehaviour
         }
     }
 
-    // Вызывается при подборе пистолета или патронов
-    public void UnlockPistol(int startAmmo)
+    private void UpdateCrosshair()
     {
-        hasPistol = true;
-        currentAmmo += startAmmo;
+        if (crosshair == null || cameraTransform == null) return;
 
-        // Автоматически достаём пистолет при первом подборе
-        usingPistol = true;
-        if (meleeWeaponObject) meleeWeaponObject.SetActive(false);
-        if (pistolWeaponObject) pistolWeaponObject.SetActive(true);
-        UpdateAmmoUI();
+        if (activeSlot == WeaponSlot.None)
+        {
+            crosshair.style.backgroundColor = new StyleColor(new Color(1f, 1f, 1f, 0.4f));
+            crosshair.style.scale = new StyleScale(Vector2.one);
+            return;
+        }
+
+        float range = activeSlot == WeaponSlot.Pistol ? pistolRange : crowbarRange;
+        float radius = activeSlot == WeaponSlot.Pistol ? 0.1f : 0.35f;
+        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+
+        bool targetInSight = Physics.SphereCast(ray, radius, out RaycastHit hit, range, ~0, QueryTriggerInteraction.Ignore)
+                             && hit.collider.GetComponentInParent<EnemyAI>() != null;
+
+        crosshair.style.backgroundColor = targetInSight
+            ? new StyleColor(new Color(0.85f, 0.17f, 0.17f, 1f))
+            : new StyleColor(new Color(1f, 1f, 1f, 0.6f));
+        crosshair.style.scale = targetInSight
+            ? new StyleScale(new Vector2(1.4f, 1.4f))
+            : new StyleScale(Vector2.one);
     }
 
+    // Called when picking up the crowbar at the start of the level
+    public void UnlockCrowbar()
+    {
+        hasCrowbar = true;
+        EquipSlot(WeaponSlot.Crowbar);
+        Debug.Log("[Weapons] Crowbar acquired and equipped!");
+    }
+
+    // Called when picking up the pistol later in the factory
+    public void UnlockPistol(int startingAmmo)
+    {
+        hasPistol = true;
+        currentAmmo += startingAmmo;
+        EquipSlot(WeaponSlot.Pistol);
+        Debug.Log($"[Weapons] Pistol acquired! Ammo: {currentAmmo}");
+    }
+
+    // Called when picking up ammo boxes
     public void AddAmmo(int amount)
     {
         currentAmmo += amount;
         UpdateAmmoUI();
+        Debug.Log($"[Weapons] Picked up +{amount} ammo. Total: {currentAmmo}");
     }
 
     private void UpdateAmmoUI()
