@@ -124,10 +124,56 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 911bed614e586054b868971550a3f79d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6632385919516999172}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 911bed614e586054b868971550a3f79d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4759752788954070485}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 911bed614e586054b868971550a3f79d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2791556471776220400}
   m_SourcePrefab: {fileID: 100100000, guid: 911bed614e586054b868971550a3f79d, type: 3}
 --- !u!4 &8265389676063951729 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 911bed614e586054b868971550a3f79d, type: 3}
   m_PrefabInstance: {fileID: 8448235456931589274}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8790816134275879371 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 911bed614e586054b868971550a3f79d, type: 3}
+  m_PrefabInstance: {fileID: 8448235456931589274}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &4759752788954070485
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8790816134275879371}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.09815786
+  m_Center: {x: -0.014391899, y: -0.009626711, z: -0.18}
+--- !u!114 &2791556471776220400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8790816134275879371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 850a6800350bc84429b0020f91743059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GasZone
+  damagePerTick: 5
+  tickInterval: 1
