@@ -1,79 +1,65 @@
+using System;
 using UnityEngine;
 
 public class CollectableItem : MonoBehaviour
 {
     public enum ItemType { Valuable, Crowbar, Pistol, Ammo, Medkit }
 
+    public static int ValuablesLeft { get; private set; }
+    public static event Action OnValuablesChanged;
+    public static event Action<int> OnValuableCollected;
+
     [Header("Item Configuration")]
     [SerializeField] private string itemName = "Radioactive Sample";
     [SerializeField] private ItemType itemType = ItemType.Valuable;
-    [Tooltip("Score/price for Valuable, bullet count for Pistol/Ammo, or HP for Medkit")]
     [SerializeField] private int value = 50;
 
     [Header("Visual & Audio Polish")]
     [SerializeField] private AudioClip pickupSound;
-    [Tooltip("Set to 0 for static world props like a crowbar leaning against a wall")]
     [SerializeField] private float rotateSpeed = 45f;
 
     public string ItemName => itemName;
     public int Value => value;
 
-    private void Update()
+    void OnEnable() => ChangeCount(1);
+    void OnDisable() => ChangeCount(-1);
+
+    void ChangeCount(int amount)
     {
-        if (rotateSpeed > 0f)
-            transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
+        if (itemType != ItemType.Valuable) return;
+        ValuablesLeft += amount;
+        OnValuablesChanged?.Invoke();
     }
 
-    private void OnTriggerEnter(Collider other)
+    void Update() => transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
+
+    void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && other.TryGetComponent(out PlayerInventory inv))
-            inv.SetNearbyItem(this);
+        if (other.TryGetComponent(out PlayerInventory inv)) inv.SetNearbyItem(this);
     }
 
-    private void OnTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player") && other.TryGetComponent(out PlayerInventory inv))
-            inv.ClearNearbyItem(this);
+        if (other.TryGetComponent(out PlayerInventory inv)) inv.ClearNearbyItem(this);
     }
 
     public void Collect(PlayerInventory inv, WeaponController weapons, PlayerHealth health)
     {
+        PlayerWeaponUnlock unlock = weapons ? weapons.GetComponent<PlayerWeaponUnlock>() : null;
+
         switch (itemType)
         {
             case ItemType.Valuable:
                 inv.AddCollectable(itemName, value);
+                OnValuableCollected?.Invoke(value);
                 break;
-
-            case ItemType.Crowbar:
-                if (weapons != null)
-                {
-                    var weaponUnlockCrowbar = weapons.GetComponent<PlayerWeaponUnlock>();
-                    if (weaponUnlockCrowbar != null)
-                        weaponUnlockCrowbar.UnlockCrowbar();
-                }
-                break;
-
-            case ItemType.Pistol:
-                if (weapons != null)
-                {
-                    var weaponUnlockPistol = weapons.GetComponent<PlayerWeaponUnlock>();
-                    if (weaponUnlockPistol != null)
-                        weaponUnlockPistol.UnlockPistol();
-                }
-                break;
-
-            case ItemType.Ammo:
-                if (weapons != null) weapons.AddAmmo(value);
-                break;
-
-            case ItemType.Medkit:
-                if (health != null) health.Heal(value);
-                break;
+            case ItemType.Crowbar: if (unlock) unlock.UnlockCrowbar(); break;
+            case ItemType.Pistol: if (unlock) unlock.UnlockPistol(); break;
+            case ItemType.Ammo: if (weapons) weapons.AddAmmo(value); break;
+            case ItemType.Medkit: if (health) health.Heal(value); break;
         }
 
-        if (pickupSound != null)
-            AudioSource.PlayClipAtPoint(pickupSound, transform.position);
-
+        if (pickupSound) AudioSource.PlayClipAtPoint(pickupSound, transform.position);
         Destroy(gameObject);
     }
 }

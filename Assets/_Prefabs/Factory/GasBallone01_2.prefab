@@ -132,7 +132,7 @@ MonoBehaviour:
   itemType: 0
   value: 50
   pickupSound: {fileID: 0}
-  rotateSpeed: 0
+  rotateSpeed: 45
 --- !u!135 &8764492945136217404
 SphereCollider:
   m_ObjectHideFlags: 0
