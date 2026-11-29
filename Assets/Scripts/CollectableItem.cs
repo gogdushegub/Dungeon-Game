@@ -45,11 +45,21 @@ public class CollectableItem : MonoBehaviour
                 break;
 
             case ItemType.Crowbar:
-                if (weapons != null) weapons.UnlockCrowbar();
+                if (weapons != null)
+                {
+                    var weaponUnlockCrowbar = weapons.GetComponent<PlayerWeaponUnlock>();
+                    if (weaponUnlockCrowbar != null)
+                        weaponUnlockCrowbar.UnlockCrowbar();
+                }
                 break;
 
             case ItemType.Pistol:
-                if (weapons != null) weapons.UnlockPistol(value);
+                if (weapons != null)
+                {
+                    var weaponUnlockPistol = weapons.GetComponent<PlayerWeaponUnlock>();
+                    if (weaponUnlockPistol != null)
+                        weaponUnlockPistol.UnlockPistol();
+                }
                 break;
 
             case ItemType.Ammo:

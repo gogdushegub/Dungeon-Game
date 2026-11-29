@@ -14,7 +14,7 @@ public class PlayerHealth : MonoBehaviour
     {
         health = maxHealth;
         audioSource = GetComponent<AudioSource>();
-        gameUI.UpdateHealthBar(health, maxHealth);
+        if (gameUI != null) gameUI.UpdateHealthBar(health, maxHealth);
     }
 
     // Called by EnemyAI when it attacks
@@ -23,17 +23,20 @@ public class PlayerHealth : MonoBehaviour
         if (health <= 0) return;
 
         health = Mathf.Max(health - amount, 0);
-        gameUI.UpdateHealthBar(health, maxHealth);
+        if (gameUI != null) gameUI.UpdateHealthBar(health, maxHealth);
         PlaySound(health > 0 ? damageSound : deathSound);
 
-        if (health == 0) Debug.Log("Player died"); // game over screen goes here
+        if (health == 0) Debug.Log("[Health] Player died"); // game over screen goes here
     }
 
-    // Call this from a health pickup
+    // Call this from a health pickup (e.g., CollectableItem with ItemType.Medkit)
     public void Heal(int amount)
     {
+        if (health <= 0) return;
+
         health = Mathf.Min(health + amount, maxHealth);
-        gameUI.UpdateHealthBar(health, maxHealth);
+        if (gameUI != null) gameUI.UpdateHealthBar(health, maxHealth);
+        Debug.Log($"[Health] Healed +{amount} HP. Current HP: {health}/{maxHealth}");
     }
 
     void PlaySound(AudioClip clip)
