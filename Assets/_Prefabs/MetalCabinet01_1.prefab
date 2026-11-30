@@ -55,8 +55,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2554286, y: 1.8034033, z: 0.872842}
-  m_Center: {x: 0.33206558, y: 0.85079706, z: 0.47369844}
+  m_Size: {x: 0.65369993, y: 1.8034033, z: 0.7539624}
+  m_Center: {x: 0.10579587, y: 0.85079706, z: 0.41425753}
 --- !u!114 &5296038462759141240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -72,10 +72,19 @@ MonoBehaviour:
   doorTransform: {fileID: 945923487867856969}
   openRotationOffset: {x: 0, y: -105, z: 0}
   openSpeed: 6
-  doorSound: {fileID: 0}
+  doorSound: {fileID: 8300000, guid: 641024c1893e889468d7136b28b6034d, type: 3}
   lootSpawnPoint: {fileID: 1450670844900872769}
   spawnChance: 50
-  possibleLoot: []
+  possibleLoot:
+  - label: Motor
+    prefab: {fileID: 125854, guid: 4a93fac51166f634bab888f695f8c831, type: 3}
+    weight: 100
+  - label: FireExtinguisher
+    prefab: {fileID: 165666, guid: a374f229b771eaa4886cbe9a20784361, type: 3}
+    weight: 75
+  - label: GasBalloon
+    prefab: {fileID: 151602, guid: 165ab2869bca9a64ba3ac97dce24eaed, type: 3}
+    weight: 50
 --- !u!1 &2711753864474785587
 GameObject:
   m_ObjectHideFlags: 0
@@ -103,13 +112,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2711753864474785587}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.03263193, z: 0, w: 0.9994675}
+  m_LocalRotation: {x: -0, y: -0.025305811, z: -0, w: 0.9996798}
   m_LocalPosition: {x: -0.33589935, y: 0, z: 0.319386}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 336921236645242684}
-  m_LocalEulerAnglesHint: {x: 0, y: -3.74, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -2.9, z: 0}
 --- !u!33 &3618300698204915274
 MeshFilter:
   m_ObjectHideFlags: 0

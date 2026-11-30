@@ -27,6 +27,17 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float chaseSpeed = 2.5f;
     [SerializeField] private float wanderPause = 2f;    // seconds to idle at each wander spot
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip idleGroanClip;     // фоновое рычание/дыхание, пока жив
+    [SerializeField] private AudioClip attackClip;        // звук удара/атаки
+    [SerializeField] private AudioClip hurtClip;          // звук получения урона
+    [SerializeField] private AudioClip deathClip;         // звук смерти
+    [SerializeField] private Vector2 groanIntervalRange = new Vector2(4f, 9f);
+    [Range(0f, 1f)][SerializeField] private float sfxVolume = 0.8f;
+
+    private float nextGroanTime;
+
     private NavMeshAgent agent;
     private Animator anim;
     private Collider body;
@@ -46,11 +57,20 @@ public class EnemyAI : MonoBehaviour
         player = GameObject.FindWithTag("Player").transform;
         home = transform.position;
         maxHealth = health;
+
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+        nextGroanTime = Time.time + Random.Range(1f, groanIntervalRange.y);
     }
 
     void Update()
     {
         if (dead) return;
+        if (idleGroanClip != null && audioSource != null && Time.time >= nextGroanTime)
+        {
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.PlayOneShot(idleGroanClip, sfxVolume * 0.7f);
+            nextGroanTime = Time.time + Random.Range(groanIntervalRange.x, groanIntervalRange.y);
+        }
         anim.SetFloat("Speed", agent.velocity.magnitude);
 
         if (CanSeePlayer() || playerInReach) lastSeenTime = Time.time;
@@ -122,6 +142,11 @@ public class EnemyAI : MonoBehaviour
         if (Time.time < nextAttackTime) return;
         nextAttackTime = Time.time + attackCooldown;
         anim.SetTrigger("Attack");
+        if (audioSource != null && attackClip != null)
+        {
+            audioSource.pitch = Random.Range(0.95f, 1.05f);
+            audioSource.PlayOneShot(attackClip, sfxVolume);
+        }
         player.SendMessage("TakeDamage", damage, SendMessageOptions.DontRequireReceiver);
     }
 
@@ -137,7 +162,16 @@ public class EnemyAI : MonoBehaviour
 
         Debug.Log($"[{gameObject.name}] Took Damage: {amount}. HP left: {health}/{maxHealth}");
 
-        if (health > 0) { anim.SetTrigger("Hit"); return; }
+        if (health > 0) 
+        { 
+            anim.SetTrigger("Hit");
+            if (audioSource != null && hurtClip != null)
+            {
+                audioSource.pitch = Random.Range(0.9f, 1.1f);
+                audioSource.PlayOneShot(hurtClip, sfxVolume);
+            }
+            return; 
+        }
         Die();
     }
 
@@ -148,6 +182,12 @@ public class EnemyAI : MonoBehaviour
         anim.SetTrigger("Dead");
         foreach (Collider c in GetComponents<Collider>()) c.enabled = false;
         OnEnemyKilled?.Invoke(scoreValue);
+        if (audioSource != null && deathClip != null)
+        {
+            audioSource.Stop(); // прерываем текущее рычание, чтобы смерть была чётко слышна
+            audioSource.pitch = 1f;
+            audioSource.PlayOneShot(deathClip, sfxVolume);
+        }
         Destroy(gameObject, 3f); // leaves time for the death animation
     }
 }

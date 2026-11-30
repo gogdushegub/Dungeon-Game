@@ -109,7 +109,7 @@ MonoBehaviour:
   itemName: Radioactive Sample
   itemType: 0
   value: 75
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 4edc4602189224945b9dfefef7dd5007, type: 3}
   rotateSpeed: 0
 --- !u!64 &-5216328937633850515
 MeshCollider:
@@ -179,5 +179,5 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.3127142
+  m_Radius: 0.28
   m_Center: {x: -0.00054985285, y: 0.3127142, z: -0.019695628}

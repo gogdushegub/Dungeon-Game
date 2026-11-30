@@ -23,6 +23,12 @@ public class WeaponController : MonoBehaviour
     [SerializeField] private float pistolRange = 30f;
     [SerializeField] private float pistolCooldown = 0.35f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource weaponAudioSource;
+    [SerializeField] private AudioClip crowbarSwingClip;
+    [SerializeField] private AudioClip pistolShootClip;
+    [SerializeField] private AudioClip emptyClickClip;
+
     [Header("UI Toolkit (Optional)")]
     [SerializeField] private UIDocument hudDocument;
 
@@ -63,12 +69,21 @@ public class WeaponController : MonoBehaviour
         {
             nextAttackTime = Time.time + crowbarCooldown;
             if (crowbarAnimator != null) crowbarAnimator.SetTrigger("Attack");
+
+            // Crowbar sound
+            if (weaponAudioSource != null && crowbarSwingClip != null)
+                weaponAudioSource.PlayOneShot(crowbarSwingClip);
+
             PerformSphereCastAttack(crowbarRange, crowbarDamage, 0.35f);
         }
         else if (activeSlot == WeaponSlot.Pistol)
         {
             if (currentAmmo <= 0)
             {
+                // Empty click sound (optional)
+                if (weaponAudioSource != null && emptyClickClip != null)
+                    weaponAudioSource.PlayOneShot(emptyClickClip);
+
                 Debug.Log("[Weapons] Click! Out of ammo.");
                 return;
             }
@@ -78,6 +93,11 @@ public class WeaponController : MonoBehaviour
             UpdateAmmoUI();
 
             if (pistolAnimator != null) pistolAnimator.SetTrigger("Shoot");
+
+            // Pistol shot sound
+            if (weaponAudioSource != null && pistolShootClip != null)
+                weaponAudioSource.PlayOneShot(pistolShootClip);
+
             PerformSphereCastAttack(pistolRange, pistolDamage, 0.1f);
             Debug.Log($"[Weapons] Fired pistol. Remaining ammo: {currentAmmo}");
         }

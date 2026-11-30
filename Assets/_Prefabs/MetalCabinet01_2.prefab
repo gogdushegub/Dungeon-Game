@@ -55,8 +55,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.3120528, y: 2.2859933, z: 1.0805082}
-  m_Center: {x: 0.2907373, y: 0.64299667, z: 0.45953795}
+  m_Size: {x: 0.8326039, y: 2.2859933, z: 0.9885987}
+  m_Center: {x: 0.051013112, y: 0.64299667, z: 0.41358316}
 --- !u!114 &1780141620868412722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,13 +69,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b09673ab20e8eff418207c83d6503f30, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LockerInteractable
-  doorTransform: {fileID: 8061181101585884944}
+  doorTransform: {fileID: 945923487867856969, guid: db3956284f906bd4fa6197bb00909821, type: 3}
   openRotationOffset: {x: 0, y: -105, z: 0}
   openSpeed: 6
-  doorSound: {fileID: 0}
-  lootSpawnPoint: {fileID: 3551735550719146579}
+  doorSound: {fileID: 8300000, guid: 641024c1893e889468d7136b28b6034d, type: 3}
+  lootSpawnPoint: {fileID: 1450670844900872769, guid: db3956284f906bd4fa6197bb00909821, type: 3}
   spawnChance: 50
-  possibleLoot: []
+  possibleLoot:
+  - label: Motor
+    prefab: {fileID: 125854, guid: 4a93fac51166f634bab888f695f8c831, type: 3}
+    weight: 100
+  - label: FireExtinguisher
+    prefab: {fileID: 165666, guid: a374f229b771eaa4886cbe9a20784361, type: 3}
+    weight: 75
+  - label: GasBalloon
+    prefab: {fileID: 151602, guid: 165ab2869bca9a64ba3ac97dce24eaed, type: 3}
+    weight: 50
 --- !u!1 &4314459701501724574
 GameObject:
   m_ObjectHideFlags: 0

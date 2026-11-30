@@ -131,7 +131,7 @@ MonoBehaviour:
   itemName: Gas Tanker
   itemType: 0
   value: 50
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 4edc4602189224945b9dfefef7dd5007, type: 3}
   rotateSpeed: 0
 --- !u!135 &8764492945136217404
 SphereCollider:
@@ -152,7 +152,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.79
+  m_Radius: 0.51
   m_Center: {x: 0.000000052154064, y: 0.37035263, z: -0.000015318394}
 --- !u!54 &1057640817943516350
 Rigidbody:

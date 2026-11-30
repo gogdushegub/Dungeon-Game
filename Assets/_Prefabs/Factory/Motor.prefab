@@ -162,8 +162,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.74
-  m_Center: {x: -0.032403216, y: 0.33730507, z: -0.000000052154064}
+  m_Radius: 0.61078286
+  m_Center: {x: 0.09681392, y: 0.33730495, z: -0.000000059604645}
 --- !u!114 &7241375077079105501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -179,5 +179,5 @@ MonoBehaviour:
   itemName: Motor
   itemType: 0
   value: 100
-  pickupSound: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 4edc4602189224945b9dfefef7dd5007, type: 3}
   rotateSpeed: 0

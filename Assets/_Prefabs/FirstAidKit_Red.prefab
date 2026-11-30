@@ -128,8 +128,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CollectableItem
   itemName: MedKit
   itemType: 4
-  value: 50
-  pickupSound: {fileID: 0}
+  value: 20
+  pickupSound: {fileID: 8300000, guid: 4edc4602189224945b9dfefef7dd5007, type: 3}
   rotateSpeed: 0
 --- !u!135 &7326961283260829951
 SphereCollider:
