@@ -53,8 +53,15 @@ public class CollectableItem : MonoBehaviour
                 inv.AddCollectable(itemName, value);
                 OnValuableCollected?.Invoke(value);
                 break;
-            case ItemType.Crowbar: if (unlock) unlock.UnlockCrowbar(); break;
-            case ItemType.Pistol: if (unlock) unlock.UnlockPistol(); break;
+            case ItemType.Crowbar:
+                if (weapons != null)
+                    weapons.UnlockCrowbar();
+                break;
+
+            case ItemType.Pistol:
+                if (weapons != null)
+                    weapons.UnlockPistol(value > 0 ? value : 12);
+                break;
             case ItemType.Ammo: if (weapons) weapons.AddAmmo(value); break;
             case ItemType.Medkit: if (health) health.Heal(value); break;
         }

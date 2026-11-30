@@ -13,6 +13,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private int damage = 10;
     [SerializeField] private int scoreValue = 100;
     [SerializeField] private float attackCooldown = 1.5f;
+    [SerializeField] private float maxAttackDistance = 2.5f; // hard close-range cap
 
     [Header("Vision")]
     [SerializeField] private float sightRange = 12f;
@@ -58,23 +59,37 @@ public class EnemyAI : MonoBehaviour
         chasing = Time.time - lastSeenTime < loseSightTime && Vector3.Distance(home, player.position) < leashRadius;
         if (wasChasing && !chasing) agent.SetDestination(home); // lost the player: go home
 
+        // Require BOTH trigger overlap AND actual close proximity to prevent long-range hits
+        bool closeEnoughToHit = playerInReach && HorizontalDistanceToPlayer() <= maxAttackDistance;
+
         if (!chasing) Wander();
-        else if (playerInReach) Attack();
+        else if (closeEnoughToHit) Attack();
         else Chase();
+    }
+
+    float HorizontalDistanceToPlayer()
+    {
+        Vector3 a = new Vector3(transform.position.x, 0f, transform.position.z);
+        Vector3 b = new Vector3(player.position.x, 0f, player.position.z);
+        return Vector3.Distance(a, b);
     }
 
     bool CanSeePlayer()
     {
-        Vector3 eyes = body.bounds.center;
-        Vector3 direction = player.position - eyes;
+        Vector3 eyes = body != null ? body.bounds.center : transform.position + Vector3.up * 1.2f;
+        Vector3 playerChest = player.position + Vector3.up * 1.0f; // aim at torso, not feet
+        Vector3 direction = playerChest - eyes;
 
         bool inRange = direction.magnitude <= sightRange;
-        bool inView = Vector3.Angle(transform.forward, new Vector3(direction.x, 0, direction.z)) <= sightAngle / 2;
+        bool inView = Vector3.Angle(transform.forward, new Vector3(direction.x, 0, direction.z)) <= sightAngle / 2f;
         if (!inRange || !inView) return false;
 
-        // Line of sight: the ray must hit the player before any wall
-        return Physics.Raycast(eyes, direction, out RaycastHit hit, sightRange, ~0, QueryTriggerInteraction.Ignore)
-               && hit.transform == player;
+        // Line of sight: check root transform so child colliders on Player still count
+        if (Physics.Raycast(eyes, direction.normalized, out RaycastHit hit, sightRange, ~0, QueryTriggerInteraction.Ignore))
+        {
+            return hit.transform == player || hit.transform.IsChildOf(player);
+        }
+        return false;
     }
 
     void Wander()

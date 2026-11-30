@@ -6,20 +6,24 @@ public class PlayerWeaponUnlock : MonoBehaviour
     [SerializeField] private GameObject handCrowbarObject;
     [SerializeField] private GameObject handPistolObject;
 
+    [Header("References")]
+    [SerializeField] private WeaponController weaponController;
+
     private bool hasCrowbar = false;
     private bool hasPistol = false;
 
-    private void Start()
+    private void Awake()
     {
-        // Hide both weapons in hand at the start of the game
-        if (handCrowbarObject != null)
-            handCrowbarObject.SetActive(false);
-
-        if (handPistolObject != null)
-            handPistolObject.SetActive(false);
+        if (weaponController == null)
+            weaponController = GetComponentInParent<WeaponController>();
     }
 
-    // Call this when picking up ItemType.Crowbar
+    private void Start()
+    {
+        if (handCrowbarObject != null) handCrowbarObject.SetActive(false);
+        if (handPistolObject != null) handPistolObject.SetActive(false);
+    }
+
     public void UnlockCrowbar()
     {
         hasCrowbar = true;
@@ -27,7 +31,6 @@ public class PlayerWeaponUnlock : MonoBehaviour
         Debug.Log("[Weapons] Crowbar unlocked and equipped!");
     }
 
-    // Call this when picking up ItemType.Pistol
     public void UnlockPistol()
     {
         hasPistol = true;
@@ -37,26 +40,28 @@ public class PlayerWeaponUnlock : MonoBehaviour
 
     private void Update()
     {
-        // Switch between unlocked weapons using keys 1 and 2
         if (Input.GetKeyDown(KeyCode.Alpha1) && hasCrowbar)
-        {
             EquipCrowbar();
-        }
         else if (Input.GetKeyDown(KeyCode.Alpha2) && hasPistol)
-        {
             EquipPistol();
-        }
     }
 
     private void EquipCrowbar()
     {
         if (handCrowbarObject != null) handCrowbarObject.SetActive(true);
         if (handPistolObject != null) handPistolObject.SetActive(false);
+
+        // Notify WeaponController that the crowbar is now the active weapon
+        if (weaponController != null)
+            weaponController.SendMessage("EquipCrowbar", SendMessageOptions.DontRequireReceiver);
     }
 
     private void EquipPistol()
     {
         if (handPistolObject != null) handPistolObject.SetActive(true);
         if (handCrowbarObject != null) handCrowbarObject.SetActive(false);
+
+        if (weaponController != null)
+            weaponController.SendMessage("EquipPistol", SendMessageOptions.DontRequireReceiver);
     }
 }
