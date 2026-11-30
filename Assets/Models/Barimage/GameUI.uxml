@@ -14,4 +14,10 @@
         <ui:Label text="Label" name="score-label" style="font-size: 28px; color: rgb(124, 255, 58); -unity-font-style: bold; -unity-text-align: upper-right; -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(10, 42, 0); text-shadow: 0 0 8px rgb(17, 136, 0);"/>
     </ui:VisualElement>
     <ui:VisualElement name="pause-button" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/_Prefabs/Enemy%20HealthBar/Neon%20Radioactive%20Pause%20Button.png?fileID=2800000&amp;guid=8689e0ac87e5e7843a5f1c2a7a816d4e&amp;type=3#Neon Radioactive Pause Button&quot;); position: absolute; top: 20px; left: 50%; margin-left: -32px; width: 64px; height: 64px; -unity-background-scale-mode: scale-to-fit;"/>
+    <ui:VisualElement name="death-screen" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; color: rgb(124, 255, 58); -unity-font-style: bold; font-size: 36px;">
+        <ui:VisualElement name="death-frame" style="flex-grow: 0; width: 900px; height: 300px; background-image: url(&quot;project://database/Assets/_Prefabs/Enemy%20HealthBar/Nuclear%20Hazard%20Metal%20HUD%20Frame.png?fileID=2800000&amp;guid=4f78458b7d99b6247bfbd89c48a02bda&amp;type=3#Nuclear Hazard Metal HUD Frame&quot;); -unity-background-scale-mode: scale-to-fit; align-items: center; justify-content: center; flex-shrink: 0;">
+            <ui:VisualElement name="death-title" style="flex-grow: 1; width: 80%; height: 60%; background-image: url(&quot;project://database/Assets/_Prefabs/Enemy%20HealthBar/You%20Are%20Dead_%20Crimson%20Horror%20Logo.png?fileID=2800000&amp;guid=d62b8a6c044ffe540a229f0e4e9e9e77&amp;type=3#You Are Dead_ Crimson Horror Logo&quot;); -unity-background-scale-mode: scale-to-fit; margin-top: 40px; margin-right: 40px; margin-bottom: 40px; margin-left: 40px;"/>
+        </ui:VisualElement>
+        <ui:Label text="PRESS R TO RESTART" name="restart-label" style="-unity-text-outline-color: rgb(10, 42, 0); text-shadow: 0 0 0 rgb(17, 136, 0); margin-top: 30px;"/>
+    </ui:VisualElement>
 </ui:UXML>

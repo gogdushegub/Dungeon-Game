@@ -1,0 +1,6 @@
+.menu-button { width: 300px; height: 60px; margin-top: 10px; margin-bottom: 10px;
+    background-color: rgba(0, 0, 0, 0.7); border-width: 2px; border-color: rgb(124, 255, 58);
+    border-radius: 8px; color: rgb(124, 255, 58); font-size: 28px; -unity-font-style: bold;
+    transition-duration: 0.15s; }
+.menu-button:hover { background-color: rgba(124, 255, 58, 0.25); scale: 1.05 1.05; }
+.menu-button:active { background-color: rgba(124, 255, 58, 0.5); scale: 0.97 0.97; }
