@@ -1,15 +1,15 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/MainMenu.uss?fileID=7433441132597879392&amp;guid=be550d429f3d0974d9240b935ccee124&amp;type=3#MainMenu"/>
-    <ui:VisualElement name="background" style="flex-grow: 1; position: absolute; top: 0; right: 0; left: 0; bottom: 0; background-color: rgb(11, 20, 16); align-items: center; justify-content: center; background-image: url(&quot;project://database/Assets/_Prefabs/Enemy%20HealthBar/Screenshot%202026-11-30%20191341.png?fileID=2800000&amp;guid=abc06631a8304a84094d2324707302b9&amp;type=3#Screenshot 2026-11-30 191341&quot;); -unity-background-scale-mode: scale-and-crop; -unity-background-image-tint-color: rgb(160, 160, 160);">
+    <ui:VisualElement name="background" style="flex-grow: 1; position: absolute; top: 0; right: 0; left: 0; bottom: 0; background-color: rgb(11, 20, 16); align-items: center; justify-content: center; background-image: url(&quot;project://database/Assets/_Prefabs/enemyfolder/Enemy%20HealthBar/Screenshot%202026-11-30%20191341.png?fileID=2800000&amp;guid=abc06631a8304a84094d2324707302b9&amp;type=3#Screenshot 2026-11-30 191341&quot;); -unity-background-scale-mode: scale-and-crop; -unity-background-image-tint-color: rgb(160, 160, 160);">
         <ui:VisualElement name="menu-panel" style="flex-grow: 1; align-items: center;">
-            <ui:VisualElement name="game-title" style="flex-grow: 1; width: 900px; height: 250px; background-image: url(&quot;project://database/Assets/_Prefabs/Enemy%20HealthBar/Fungal%20Factory_%20Toxic%20Industrial%20Horror%20Logo.png?fileID=2800000&amp;guid=a8b271650216922428dbde1c3359eeac&amp;type=3#Fungal Factory_ Toxic Industrial Horror Logo&quot;); -unity-background-scale-mode: scale-to-fit; margin-bottom: 10px; flex-shrink: 0;"/>
+            <ui:VisualElement name="game-title" style="flex-grow: 1; width: 900px; height: 250px; background-image: url(&quot;project://database/Assets/_Prefabs/enemyfolder/Enemy%20HealthBar/Fungal%20Factory_%20Toxic%20Industrial%20Horror%20Logo.png?fileID=2800000&amp;guid=a8b271650216922428dbde1c3359eeac&amp;type=3#Fungal Factory_ Toxic Industrial Horror Logo&quot;); -unity-background-scale-mode: scale-to-fit; margin-bottom: 10px; flex-shrink: 0;"/>
             <ui:Button text="START" name="start-button" class="START menu-button"/>
             <ui:Button text="CREDITS" name="credits-button" class="menu-button"/>
             <ui:Button text="QUIT" name="quit-button" class="menu-button"/>
         </ui:VisualElement>
         <ui:VisualElement name="credits-panel" style="flex-grow: 1;">
             <ui:Label text="CREDITS" name="credits-title" style="color: rgb(124, 255, 58); -unity-font-style: bold; font-size: 60px; margin-bottom: 30px;"/>
-            <ui:Label text="A GAME BY JOSIAH &amp; GEORGE&#10;Josiah - Player, Camera, Enemy AI, UI, Environment&#10;George - Weapons, Collectables, Sound, Lighting&#10;Made with Unity 6" name="credits-text" style="color: rgb(255, 255, 255); font-size: 26px; -unity-text-align: upper-center; margin-bottom: 30px;"/>
+            <ui:Label text="A GAME BY JOSIAH &amp; GEORGE&#10;Josiah - Player, Camera, Enemy AI, UI, Environment&#10;George - Weapons, Collectables, Sound, Lighting, &#10;Visuals, textures.&#10;Made with Unity 6" name="credits-text" style="color: rgb(255, 255, 255); font-size: 26px; -unity-text-align: upper-center; margin-bottom: 30px;"/>
             <ui:Button text="BACK" name="back-button" class="menu-button"/>
         </ui:VisualElement>
     </ui:VisualElement>
