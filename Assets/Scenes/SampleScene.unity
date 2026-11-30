@@ -14023,9 +14023,6 @@ MonoBehaviour:
   playerInput: {fileID: 58579362}
   pauseImage: {fileID: 2800000, guid: 8689e0ac87e5e7843a5f1c2a7a816d4e, type: 3}
   playImage: {fileID: 2800000, guid: fe80a85a7caed5f4aa6628878518aebe, type: 3}
-<<<<<<< Updated upstream
-=======
-<<<<<<< HEAD
 --- !u!114 &676666655
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14041,8 +14038,6 @@ MonoBehaviour:
   restartAction: {fileID: -2922362586106916861, guid: d071f338638e6fd46bb0682ad4c3c1c5, type: 3}
   playerInput: {fileID: 58579362}
   pulseSpeed: 3
-=======
->>>>>>> Stashed changes
 --- !u!1001 &676708910
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14117,10 +14112,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4034052364030494, guid: 7adea88153935f849bcdd9885657d094, type: 3}
   m_PrefabInstance: {fileID: 676708910}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
-=======
->>>>>>> 0fab7975f50c2173f1946929cf6afb4b80ddc9a5
->>>>>>> Stashed changes
 --- !u!1001 &678149809
 PrefabInstance:
   m_ObjectHideFlags: 0
