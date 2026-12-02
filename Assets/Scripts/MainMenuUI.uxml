@@ -9,7 +9,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="credits-panel" style="flex-grow: 1;">
             <ui:Label text="CREDITS" name="credits-title" style="color: rgb(124, 255, 58); -unity-font-style: bold; font-size: 60px; margin-bottom: 30px;"/>
-            <ui:Label text="A GAME BY JOSIAH &amp; GEORGE&#10;Josiah - Player, Camera, Enemy AI, UI, Environment&#10;George - Weapons, Collectables, Sound, Lighting, &#10;Visuals, textures.&#10;Made with Unity 6" name="credits-text" style="color: rgb(255, 255, 255); font-size: 26px; -unity-text-align: upper-center; margin-bottom: 30px;"/>
+            <ui:Label text="A GAME BY JOSIAH &amp; GEORGE&#10;Josiah - Player, Camera, Enemy AI, UI, Environment, animation.&#10;George - Weapons, Collectables, Sound, Lighting,  textures.&#10;Made with Unity 6" name="credits-text" style="color: rgb(255, 255, 255); font-size: 26px; -unity-text-align: upper-center; margin-bottom: 30px;"/>
             <ui:Button text="BACK" name="back-button" class="menu-button"/>
         </ui:VisualElement>
     </ui:VisualElement>
