@@ -23,6 +23,9 @@ public class BossEncounterController : MonoBehaviour
     [SerializeField] private AudioClip doorSoundClip;
     [Range(0f, 1f)][SerializeField] private float musicVolume = 0.7f;
 
+    [Header("Victory UI")]
+    [SerializeField] private VictoryScreenController victoryScreen;
+
     private bool encounterStarted = false;
     private bool bossDefeated = false;
 
@@ -104,6 +107,15 @@ public class BossEncounterController : MonoBehaviour
         SetDoorClosed(exitDoorAnimator, exitDoorBlocker, closed: false, playSound: false);
 
         Debug.Log("[BossRoom] Boss defeated! Both doors opened.");
+
+        // Запускаем экран победы с задержкой 2.5 секунды
+        Invoke(nameof(OpenVictory), 2.5f);
+    }
+
+    private void OpenVictory()
+    {
+        if (victoryScreen != null)
+            victoryScreen.ShowVictory();
     }
 
     private void SetDoorClosed(Animator doorAnim, Collider blocker, bool closed, bool playSound)

@@ -14,7 +14,7 @@ public class PlayerInventory : MonoBehaviour
     [SerializeField] private bool includeEnemyKillsInScore = true;
 
     private int totalItemsCount = 0;
-    private int totalScore = 0;
+    public int totalScore = 0;
     private Label scoreLabel;
     private CollectableItem nearbyItem;
 

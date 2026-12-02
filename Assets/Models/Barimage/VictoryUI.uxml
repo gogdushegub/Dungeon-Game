@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="victory-screen" style="flex-grow: 1; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.78); align-items: center; justify-content: center; color: rgb(124, 255, 58); -unity-font-style: bold; font-size: 36px;">
+        <ui:Label text="VICTORY!" name="Victory" style="font-size: 100px; text-overflow: ellipsis; bottom: 112px; top: -153px;"/>
+        <ui:Label text="Final Score: 0" name="Score" style="right: 115px; top: -138px;"/>
+        <ui:Label text="Created by Josiah &amp; George" name="Credits" style="right: -1px; bottom: -104px;"/>
+        <ui:Button text="Restart" name="RestartButton" style="top: -157px; color: rgb(244, 255, 246); background-color: rgb(0, 142, 48); height: 72px; width: 163px;"/>
+        <ui:Button text="Quit " name="QuitButton" style="background-color: rgb(0, 142, 48); color: rgb(236, 243, 233); top: -128px; height: 69px; width: 162px;"/>
+    </ui:VisualElement>
+</ui:UXML>
